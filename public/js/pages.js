@@ -1,5 +1,5 @@
 // Titles and descriptions of the fixed pages. Used by the router (tab title, meta tags) and by scripts/prerender.mjs (static HTML for crawlers).
-export const HOME_DESC = '40+ small, private tools that run entirely in your browser: QR codes, JSON, images, PDFs, spreadsheets, writing helpers and more. No uploads, no accounts.';
+export const HOME_DESC = '50 small, private tools that run entirely in your browser: QR codes, JSON, images, PDFs, spreadsheets, writing helpers and more. No uploads, no accounts.';
 
 export const PAGES = {
   tools: { title: 'All tools', desc: 'Browse every tool by category: writing, developer utilities, spreadsheets, documents and images. All of them run in your browser.' },
