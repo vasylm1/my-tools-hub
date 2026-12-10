@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { TOOLS } from '../public/js/registry.js';
-import { PAGES } from '../public/js/pages.js';
+import { PAGES, HOME_DESC } from '../public/js/pages.js';
+import { profile } from '../public/js/profile.js';
 
 const pub = new URL('../public/', import.meta.url);
 const read = (name) => readFile(new URL(name, pub), 'utf8');
@@ -38,4 +39,24 @@ test('the sitemap lists the home page, the fixed pages and every tool, and robot
 test('Netlify rewrites cover every page', async () => {
   const rules = await read('_redirects');
   for (const id of [...Object.keys(PAGES), ...TOOLS.map((t) => t.id)]) assert.ok(rules.includes(`/${id}  /${id}.html  200`), id);
+});
+
+test('the About page carries the whole CV as static HTML, readable without JavaScript', async () => {
+  const html = await read('about.html');
+  const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/&amp;/g, '&');
+  for (const job of profile.experience) { assert.ok(text.includes(job.role), job.role); for (const point of job.points) assert.ok(text.includes(point), point); }
+  for (const item of profile.education) assert.ok(text.includes(item.title), item.title);
+  for (const group of profile.skills) for (const skill of group.items) assert.ok(text.includes(skill), skill);
+  for (const language of profile.languages) assert.ok(text.includes(language.name), language.name);
+  const ld = JSON.parse(pick(html, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/));
+  assert.equal(ld.mainEntity['@type'], 'Person');
+  assert.equal(ld.mainEntity.name, profile.name);
+});
+
+test('the tool count quoted on the site matches the registry', async () => {
+  assert.ok(HOME_DESC.startsWith(`${TOOLS.length} `), 'HOME_DESC in js/pages.js');
+  const home = await read('index.html');
+  assert.ok(pick(home, /<meta name="description" content="([^"]*)"/).startsWith(`${TOOLS.length} `), 'index.html description');
+  assert.ok(pick(home, /<meta property="og:description" content="([^"]*)"/).startsWith(`${TOOLS.length} `), 'index.html og:description');
+  assert.ok(pick(home, /<meta property="og:image:alt" content="([^"]*)"/).includes(` ${TOOLS.length} `), 'index.html og:image:alt');
 });

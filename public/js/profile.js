@@ -30,7 +30,7 @@ export const profile = {
       'Coordinate 3 to 4 product launches per year, inventory requirements, quarterly financial planning, and sales and margin performance with regional market teams.',
       'Delivered 2 Power Apps and 7 Power BI reports for a Europe-wide user base of 1,000+, saving up to 10 hours of manual work per week.',
       'Developed an AI-assisted product-benchmarking tool and delivered 15 product-training sessions across European markets.',
-      'Led the “Excellent Adventure” team in developing a suite of internal process-improvement tools, advancing to the Global Final of Signify’s SEC innovation competition.',
+      'Led the “Excellent Adventure” team in developing a suite of internal process-improvement tools, advancing to the Global Final of the Signify Excellence Competition (SEC).',
     ] },
     { role: 'CEE Product Marketing Intern', org: 'Signify (formerly Philips Lighting)', place: 'Warsaw', period: 'Dec 2023 to Jan 2025', points: [
       'Built Power Platform solutions for workflow and reporting automation using Power Apps, Power Automate, Power BI and SharePoint.',
